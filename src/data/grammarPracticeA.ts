@@ -1,0 +1,148 @@
+import { PracticeMCQ } from '../types';
+
+type QTuple = [string, [string, string, string, string], number, string, string];
+
+function hydrate(prefix: string, rows: QTuple[]): PracticeMCQ[] {
+  return rows.map((r, i) => ({
+    id: `${prefix}-${i + 1}`,
+    prompt: r[0],
+    options: r[1],
+    correctIndex: r[2],
+    explanation: r[3],
+    hindiNote: r[4],
+    difficulty: i < 6 ? 'Basic' : i < 14 ? 'Moderate' : 'Exam-Level',
+    sourceType: 'PYQ-Based Practice',
+  }));
+}
+
+export const TENSES_20: PracticeMCQ[] = hydrate('gr-tense', [
+  ['By the time the reinforcement convoy arrived, the scouts _____ the perimeter.', ['secured', 'had secured', 'have secured', 'were securing'], 1, 'Earlier of two past actions takes Past Perfect (had + V3).', 'दो भूतकाल के कार्यों में पहले वाले के लिए had + V3 आता है।'],
+  ['She _____ in the Military Nursing Service since 2021.', ['is serving', 'serves', 'has been serving', 'served'], 2, 'Action continuing from a past point ("since 2021") to present takes Present Perfect Continuous.', 'Since/for के साथ जारी काम में has/have been + V-ing लगता है।'],
+  ['It is high time the cadets _____ their endurance drills.', ['start', 'started', 'have started', 'will start'], 1, '"It is high time + subject" takes Past Subjunctive (V2).', '"It is high time" के बाद verb की second form (started) आती है।'],
+  ['If I _____ the commandant, I would modernize the simulator wing.', ['was', 'am', 'were', 'had been'], 2, 'Unreal present condition uses "were" for all subjects.', 'काल्पनिक स्थिति (If I...) में हमेशा "were" का प्रयोग होता है।'],
+  ['Hardly had the siren blown _____ the crew scrambled to the hangar.', ['than', 'when', 'then', 'while'], 1, '"Hardly / Scarcely" pairs with "when", never "than".', 'Hardly और Scarcely के साथ हमेशा "when" आता है।'],
+  ['The Earth _____ around the Sun at roughly 30 kilometres per second.', ['is revolving', 'revolved', 'revolves', 'has revolved'], 2, 'Universal scientific facts always take Simple Present.', 'सार्वभौमिक सत्य के लिए Simple Present tense का प्रयोग होता है।'],
+  ['When I reached the airstrip, the patrol _____ already.', ['took off', 'had taken off', 'takes off', 'was taking off'], 1, 'Action completed before another past point takes Past Perfect.', 'मेरे पहुँचने से पहले विमान उड़ चुका था -> had taken off।'],
+  ['Wait here until the duty officer _____ back.', ['comes', 'will come', 'came', 'is coming'], 0, 'Time clauses starting with "until/when/unless/before" take Simple Present for future meaning.', 'Until/unless वाले clause में "will" नहीं, Simple Present आता है।'],
+  ['Look! The parachute regiment _____ in formation above the drop zone.', ['descends', 'is descending', 'descended', 'has descended'], 1, 'Action happening right now ("Look!") takes Present Continuous.', 'वर्तमान में आँखों के सामने हो रही क्रिया के लिए Present Continuous आता है।'],
+  ['Had he checked the altimeter carefully, he _____ the mountain ridge.', ['would avoid', 'will avoid', 'would have avoided', 'avoided'], 2, 'Third conditional ("Had + V3") takes "would have + V3".', 'Had + V3 वाले conditional में would have + V3 लगता है।'],
+  ['By next December, Major Verma _____ twenty years in uniform.', ['will complete', 'will have completed', 'completes', 'completed'], 1, '"By + future time" requires Future Perfect ("will have + V3").', '"By next..." जैसे भविष्य की समय-सीमा के साथ Future Perfect आता है।'],
+  ['No sooner did the signal flare rise _____ the artillery opened fire.', ['when', 'than', 'then', 'that'], 1, '"No sooner" always pairs with "than".', 'No sooner के साथ हमेशा "than" का प्रयोग होता है।'],
+  ['She told me that she _____ the NDA entrance test the previous month.', ['passed', 'had passed', 'has passed', 'passes'], 1, 'Indirect speech reporting Simple Past shifts back to Past Perfect.', 'Indirect speech में पिछली घटना Past Perfect (had passed) में बदलती है।'],
+  ['For the last two hours, the radar team _____ an unidentified echo.', ['tracks', 'tracked', 'has been tracking', 'is tracking'], 2, '"For the last two hours" indicates ongoing duration -> Present Perfect Continuous.', '"For the last two hours" से जारी कार्य का बोध होता है -> has been tracking।'],
+  ['Unless you _____ daily, you cannot clear the 5-km timed run.', ['train', 'will train', 'trained', 'would train'], 0, '"Unless" clause never takes "will"; use Simple Present.', 'Unless वाले भाग में भविष्य के लिए Simple Present आता है।'],
+  ['I wish I _____ the map coordinates earlier.', ['memorise', 'had memorised', 'memorised', 'would memorise'], 1, 'Regret about a past action after "I wish" takes Past Perfect.', 'बीते समय के पछतावे के लिए "I wish + had + V3" आता है।'],
+  ['He behaves as if he _____ the supreme commander.', ['is', 'was', 'were', 'has been'], 2, '"As if / As though" expressing unreal comparison takes "were".', '"As if" के बाद काल्पनिक तुलना में हमेशा "were" लगता है।'],
+  ['While the cadets _____ across the river, a squall struck the valley.', ['marched', 'were marching', 'are marching', 'had marched'], 1, 'Ongoing background past action interrupted by another uses Past Continuous.', 'भूतकाल में किसी जारी कार्य के बीच दूसरी घटना हो तो Past Continuous आता है।'],
+  ['Scarcely _____ the briefing ended when the alarm rang.', ['did', 'had', 'was', 'has'], 1, '"Scarcely / Hardly" commonly triggers Past Perfect inversion ("Scarcely had + S + V3").', 'Scarcely के साथ inversion में "had + Subject + V3" प्रयुक्त होता है।'],
+  ['Water _____ at 100 degrees Celsius at standard sea-level pressure.', ['boiled', 'is boiling', 'boils', 'has boiled'], 2, 'Physical constants take Simple Present.', 'वैज्ञानिक नियमों के लिए Simple Present आता है।'],
+]);
+
+export const PREPOSITIONS_20: PracticeMCQ[] = hydrate('gr-prep', [
+  ['The inquiry panel refused to compromise _____ safety norms.', ['with', 'on', 'at', 'by'], 1, '"Compromise on" is used for principles/standards; "compromise with" is for people.', 'नियमों या सिद्धांतों से समझौते के लिए "compromise on" आता है।'],
+  ['Cadets must abide _____ the academy code of conduct.', ['with', 'to', 'by', 'on'], 2, '"Abide" always takes the fixed preposition "by".', '"Abide" के साथ हमेशा "by" लगता है (अर्थ: पालन करना)।'],
+  ['The suspect was acquitted _____ all charges due to lack of evidence.', ['from', 'of', 'with', 'for'], 1, '"Acquitted of" means declared innocent of charges.', 'आरोपों से बरी होने के लिए "acquitted of" आता है, from नहीं।'],
+  ['Most officers prefer mountain warfare training _____ desk duties.', ['than', 'from', 'to', 'over'], 2, '"Prefer" takes "to", never "than".', '"Prefer" के साथ हमेशा "to" आता है।'],
+  ['This infantry division comprises _____ twelve specialized battalions.', ['of', 'from', 'with', 'no preposition needed'], 3, 'Active-voice "comprise" takes NO preposition ("comprises twelve...").', 'Active voice में comprise के बाद कोई preposition नहीं आता।'],
+  ['The platoon coped _____ sub-zero temperatures admirably.', ['up with', 'with', 'against', 'into'], 1, '"Cope with" is correct; "cope up with" is a common Indian English error.', '"Cope up with" गलत प्रयोग है; सही "cope with" है।'],
+  ['She is proficient _____ both navigation and cryptography.', ['at', 'in', 'with', 'for'], 1, 'Standard pairing is "proficient in" a subject or skill.', 'किसी कौशल में निपुणता के लिए "proficient in" का उपयोग होता है।'],
+  ['The bridge collapsed _____ the sudden flash flood.', ['owing', 'due to', 'because', 'despite of'], 1, '"Due to" acts as a prepositional phrase before a noun phrase.', '"The collapse was due to..." / noun phrase से पहले "due to" आता है।'],
+  ['He is averse _____ taking unnecessary operational risks.', ['for', 'from', 'to', 'against'], 2, '"Averse" always takes the preposition "to".', '"Averse" (विमुख/अनिच्छुक) के साथ हमेशा "to" लगता है।'],
+  ['Distribute the rations equally _____ the four forward pickets.', ['between', 'among', 'into', 'beside'], 1, '"Among" is used for more than two distinct entities.', 'दो से अधिक के लिए "among" का प्रयोग होता है।'],
+  ['Keep the spare magazine _____ the radio pouch.', ['beside', 'besides', 'among', 'between'], 0, '"Beside" = next to; "Besides" = in addition to.', 'Beside का अर्थ "बगल में" और Besides का अर्थ "के अतिरिक्त" होता है।'],
+  ['The patrol marched _____ the dense pine forest at dawn.', ['through', 'across', 'over', 'into'], 0, '"Through" conveys movement inside a three-dimensional enclosed space like a forest.', 'जंगल या सुरंग के अंदर से गुजरने के लिए "through" लगता है।'],
+  ['He congratulated his wingman _____ winning the Vir Chakra.', ['for', 'on', 'about', 'at'], 1, '"Congratulate" always takes "on", never "for".', '"Congratulate" के साथ हमेशा "on" आता है, for नहीं।'],
+  ['The treaty was signed _____ ink and ratified immediately.', ['with', 'by', 'in', 'from'], 2, 'Writing material without an article ("ink", "pencil") takes "in".', 'In ink / in pencil (बिना article के सामग्री) के लिए "in" आता है।'],
+  ['The submarine dived _____ the surface within forty seconds.', ['below', 'beneath', 'between', 'across'], 0, '"Below" denotes a lower level relative to a reference plane (surface).', 'किसी सतह से नीचे के स्तर के लिए "below" सही है।'],
+  ['She insisted _____ checking the parachute harness twice.', ['to', 'for', 'on', 'at'], 2, '"Insist" takes "on" followed by a gerund.', '"Insist on + V-ing" का प्रयोग होता है।'],
+  ['Beware _____ misleading radio transmissions in border sectors.', ['from', 'of', 'with', 'against'], 1, '"Beware" strictly takes "of".', '"Beware" के साथ हमेशा "of" लगता है।'],
+  ['He has been devoid _____ fear since his first solo flight.', ['from', 'with', 'of', 'to'], 2, '"Devoid" always pairs with "of".', '"Devoid of" (से रहित) निश्चित preposition है।'],
+  ['The convoy arrived _____ Delhi Cantonment before midnight.', ['in', 'at', 'to', 'on'], 1, '"Arrive at" is used for smaller/specific venues; "arrive in" for cities/countries.', 'निश्चित स्थान/कैंटोनमेंट के लिए "arrive at" आता है।'],
+  ['We must refrain _____ sharing sensitive troop movements online.', ['to', 'from', 'of', 'against'], 1, '"Refrain" always takes "from + V-ing".', '"Refrain from" (परहेज़ करना) का प्रयोग होता है।'],
+]);
+
+export const SINGULAR_PLURAL_20: PracticeMCQ[] = hydrate('gr-sp', [
+  ['The newly delivered _____ for the brigade is modern and lightweight.', ['equipments', 'equipment', 'an equipment', 'equipmentes'], 1, '"Equipment" is an uncountable noun and never takes -s.', '"Equipment" uncountable noun है, इसका plural "equipments" नहीं होता।'],
+  ['All the _____ of the regiment was inspected before the march.', ['cavalries', 'cavalry', 'cavalrymen', 'cavalrys'], 1, '"Cavalry" is a collective noun without an -ies plural.', '"Cavalry" और "infantry" के साथ -ies नहीं जुड़ता।'],
+  ['What is the plural form of the military term "commander-in-chief"?', ['commander-in-chiefs', 'commanders-in-chief', 'commanders-in-chiefs', 'commander-ins-chief'], 1, 'In compound nouns with prepositions, pluralise the principal noun ("commanders-in-chief").', 'Compound noun में मुख्य शब्द (commanders) को plural बनाया जाता है।'],
+  ['Many _____ were grazing near the border airstrip.', ['sheeps', 'sheep', 'sheepes', 'a sheep'], 1, '"Sheep", "deer", and "aircraft" have identical singular and plural forms.', '"Sheep", "deer", और "aircraft" के singular और plural एक समान होते हैं।'],
+  ['These _____ on the northern wall need immediate repair.', ['sceneries', 'scenery', 'pieces of scenery', 'scenery’s'], 2, '"Scenery" is uncountable; use "pieces of scenery" for countable plural.', '"Scenery" uncountable है; बहुवचन के लिए "pieces of scenery" लिखते हैं।'],
+  ['The _____ given by the intelligence wing proved decisive.', ['informations', 'information', 'an information', 'informative'], 1, '"Information" is uncountable and takes a singular verb.', '"Information" का बहुवचन "informations" नहीं बनता।'],
+  ['Five _____ of the Indian Air Force flew in formation.', ['aircrafts', 'aircraft', 'aircraftes', 'an aircraft'], 1, '"Aircraft" has zero plural change ("five aircraft").', '"Aircraft" का plural भी "aircraft" ही रहता है।'],
+  ['His _____ in tactical geography is commendable.', ['knowledges', 'knowledge', 'a knowledge', 'knowing'], 1, '"Knowledge" is uncountable.', '"Knowledge" uncountable noun है।'],
+  ['The _____ are grazing calmly in the valley.', ['cattles', 'cattle', 'cattle’s', 'a cattle'], 1, '"Cattle" is inherently plural and never takes -s.', '"Cattle" अपने आप में plural है, इसमें -s नहीं लगता।'],
+  ['Three _____ of bread were packed in each ration kit.', ['loafs', 'loaves', 'loaf', 'loafes'], 1, 'Nouns ending in -f/-fe form plurals with -ves ("loaves").', 'Loaf का बहुवचन "loaves" होता है।'],
+  ['What is the plural of "criterion"?', ['criterions', 'criteria', 'criterias', 'criterium'], 1, 'Greek-origin "-on" nouns take "-a" in plural ("criteria").', '"Criterion" (एकवचन) का बहुवचन "criteria" होता है।'],
+  ['Select the correct plural of "phenomenon":', ['phenomenons', 'phenomena', 'phenomenas', 'phenom'], 1, '"Phenomenon" -> "phenomena" (plural).', '"Phenomenon" का सही बहुवचन "phenomena" है।'],
+  ['Two _____ of ammunition were stored in the bunker.', ['scores', 'score', 'scored', 'scoring'], 1, 'Unit nouns like "score", "dozen", "hundred" stay singular after a definite numeral ("two score").', 'निश्चित संख्या के बाद dozen, score, hundred में -s नहीं लगता।'],
+  ['_____ of birds migrated across the wetland.', ['Scores', 'Score', 'A scores', 'Scored'], 0, 'Indefinite plural quantities take -s ("Scores of...", "Hundreds of...").', 'अनिश्चित संख्या ("Scores of", "Hundreds of") में -s लगता है।'],
+  ['The _____ is on the table; please inspect the blades.', ['scissor', 'scissors', 'a scissor', 'scissoring'], 1, 'Paired instruments ("scissors", "binoculars", "trousers") are always plural ("scissors are..."). Wait—note the verb in the question!', 'Scissors, binoculars, spectacles हमेशा plural होते हैं; यहाँ "scissors" शब्द सही noun form है (verb context note)।'],
+  ['Choose the correct sentence:', ['His hairs are grey.', 'His hair is grey.', 'His hair are grey.', 'Many hairs is grey.'], 1, '"Hair" as a collective head of hair is singular uncountable ("His hair is grey").', 'सिर के सभी बालों के लिए "hair is" (singular) का प्रयोग होता है।'],
+  ['Which of the following is singular in meaning despite ending in -s?', ['Police', 'News', 'Trousers', 'Cavalry'], 1, '"News", "Physics", "Mathematics", and "Billiards" are singular despite ending in -s.', '"News" दिखने में plural लगता है पर अर्थ में singular है।'],
+  ['Identify the correct plural of "syllabus":', ['syllabuses or syllabi', 'syllabuseses', 'syllabum', 'syllabii'], 0, 'Both "syllabi" and "syllabuses" are standard accepted plurals.', '"Syllabus" का बहुवचन syllabi या syllabuses होता है।'],
+  ['The battalion bought ten _____ of boots.', ['pair', 'pairs', 'paires', 'pairing'], 1, '"Pair" pluralizes to "pairs" when preceded by numbers > 1 unless used attributively.', '"Ten pairs of boots" (यहाँ "pairs" सही है)।'],
+  ['What is the plural of "memorandum"?', ['memorandums only', 'memoranda', 'memorandas', 'memorandii'], 1, 'Latin "-um" becomes "-a" ("memoranda", "data", "agenda").', '"Memorandum" का शास्त्रीय बहुवचन "memoranda" होता है।'],
+]);
+
+// Fix item 15 verb consistency in SINGULAR_PLURAL_20 so there is zero ambiguity
+SINGULAR_PLURAL_20[14] = {
+  id: 'gr-sp-15',
+  prompt: 'Choose the grammatically correct sentence regarding paired instruments:',
+  options: [
+    'The binocular is kept in the observation post.',
+    'The binoculars are kept in the observation post.',
+    'A binoculars are kept in the observation post.',
+    'The binocular are kept in the observation post.',
+  ],
+  correctIndex: 1,
+  explanation: 'Paired instruments like "binoculars", "scissors", "goggles", and "spectacles" are always plural in form and take a plural verb.',
+  hindiNote: 'Binoculars, scissors, goggles हमेशा बहुवचन (plural) रूप में और plural verb (are) के साथ आते हैं।',
+  difficulty: 'Moderate',
+  sourceType: 'PYQ-Based Practice',
+};
+
+export const PRONOUNS_20: PracticeMCQ[] = hydrate('gr-pron', [
+  ['Between you and _____, the reconnaissance plan needs revision.', ['I', 'me', 'myself', 'mine'], 1, 'Preposition "between" requires the objective case ("me").', 'Preposition (between) के बाद objective case "me" आता है।'],
+  ['One should respect _____ seniors in the chain of command.', ['his', 'her', 'one’s', 'their'], 2, 'Indefinite "One" takes possessive "one’s".', 'Subject "One" का possessive हमेशा "one’s" होता है।'],
+  ['The soldier _____ won the Shaurya Chakra is from my battalion.', ['whom', 'who', 'which', 'whose'], 1, '"Who" is used as the subjective relative pronoun for the verb "won".', 'Verb (won) के कर्ता के लिए subjective pronoun "who" आता है।'],
+  ['The officer _____ the general commended was promoted.', ['who', 'whom', 'which', 'what'], 1, '"Whom" acts as the object of the verb "commended".', 'यहाँ "the general commended ___" में object चाहिए, इसलिए "whom" आएगा।'],
+  ['Each of the cadets brought _____ own compass.', ['their', 'his or her', 'one’s', 'our'], 1, '"Each" is singular and takes a singular possessive ("his or her").', '"Each" एकवचन है, इसलिए singular possessive लगेगा।'],
+  ['Neither of the two pilots forgot _____ flight checklist.', ['their', 'his', 'our', 'them'], 1, '"Neither of + plural noun" is grammatically singular.', '"Neither of" के साथ एकवचन (singular) possessive आता है।'],
+  ['You, he, and _____ will lead the morning parade.', ['me', 'myself', 'I', 'mine'], 2, 'Positive collaborative action follows the 2-3-1 pronoun order in subjective case.', 'अच्छे कार्य में 2-3-1 (You, he, and I) का क्रम रहता है।'],
+  ['Every cadet availed _____ of the winter training camp.', ['them', 'himself', 'him', 'themselves'], 1, '"Avail" requires a reflexive pronoun ("himself" for singular "Every cadet").', '"Avail" के साथ reflexive pronoun (himself) जरूरी है।'],
+  ['It was _____ who spotted the camouflaged bunker first.', ['him', 'he', 'himself', 'his'], 1, 'After linking verb "was" ("It is/was..."), formal grammar uses subjective case ("he").', '"It was + Subjective Pronoun" (It was he) मानक व्याकरण है।'],
+  ['The two brothers helped _____ during the flood rescue.', ['one another', 'each other', 'themselves', 'both'], 1, '"Each other" is used for two; "one another" for more than two.', 'दो लोगों के लिए "each other" और दो से अधिक के लिए "one another" आता है।'],
+  ['All the members of the crew congratulated _____ on the safe landing.', ['each other', 'one another', 'himself', 'itself'], 1, 'More than two crew members -> "one another".', 'दो से अधिक सदस्यों के लिए "one another" का प्रयोग होता है।'],
+  ['This is the finest fighter jet _____ our squadron has operated.', ['who', 'which', 'that', 'whom'], 2, 'Superlative adjectives ("finest", "best", "only", "all") require the relative pronoun "that".', 'Superlative degree (finest) के बाद हमेशा "that" का उपयोग होता है।'],
+  ['My uniform is neater than _____ of the other recruit.', ['this', 'that', 'those', 'it'], 1, 'To avoid repeating a singular noun ("uniform"), use "that of".', 'Singular noun की तुलना में दोहराव से बचने के लिए "that of" आता है।'],
+  ['The roads of Ladakh are steeper than _____ of Punjab.', ['that', 'those', 'this', 'them'], 1, 'Plural noun ("roads") comparison uses "those of".', 'Plural noun (roads) की तुलना के लिए "those of" आता है।'],
+  ['Let _____ verify the coordinates before launch.', ['she and I', 'her and me', 'she and me', 'her and I'], 1, '"Let" is a transitive verb and takes objective case pronouns ("her and me").', '"Let" के बाद हमेशा objective case (her and me) आता है।'],
+  ['The dog wagged _____ tail when the handler returned.', ['it’s', 'its', 'his’s', 'their'], 1, '"Its" is possessive; "it’s" means "it is".', 'Possessive रूप "its" होता है, "it’s" का अर्थ "it is" है।'],
+  ['None of the candidates _____ submitted their dossier yet (single collective sense / formal).', ['has', 'have', 'are', 'were'], 0, 'Formal defence exam rule treats "None of + plural" with singular "has" when emphasizing "not a single one".', '"None of" के साथ औपचारिक व्याकरण में प्रायः एकवचन verb (has) को प्राथमिकता दी जाती है।'],
+  ['Who is there? It is _____.', ['me', 'I', 'myself', 'mine'], 1, 'Formal UPSC standard after "It is" prefers nominative "I".', 'औपचारिक परीक्षा मानक में "It is I" सही माना जाता है।'],
+  ['He is the same officer _____ mentored our batch.', ['who', 'that', 'whom', 'which'], 1, '"The same + noun" takes "that" (or "as").', '"The same" के साथ relative pronoun "that" आता है।'],
+  ['Everyone must carry _____ identity card inside the cantonment.', ['their', 'his', 'him', 'them'], 1, '"Everyone" is grammatically singular and pairs with singular possessive in traditional UPSC keys.', '"Everyone" के साथ एकवचन possessive (his/her) लगता है।'],
+]);
+
+export const HAS_HAVE_HAD_20: PracticeMCQ[] = hydrate('gr-hhh', [
+  ['Each of the forty cadets _____ received a winter kit.', ['have', 'has', 'are', 'were'], 1, '"Each of" always takes singular "has".', '"Each of" के साथ हमेशा singular "has" आता है।'],
+  ['Neither the adjutant nor the subedars _____ signed the muster roll yet.', ['has', 'have', 'is', 'was'], 1, 'Nearer subject "subedars" is plural -> "have".', 'Neither...nor में नज़दीक वाले plural subject (subedars) के अनुसार "have" आएगा।'],
+  ['By the time the monsoon hit, the engineers _____ completed the culvert.', ['have', 'has', 'had', 'were'], 2, 'Action completed before a past time takes "had" (Past Perfect).', 'भूतकाल की दूसरी घटना से पहले पूरा हुए काम के लिए "had" लगता है।'],
+  ['I _____ two tactical maps in my field bag right now.', ['has', 'have', 'had', 'having'], 1, '"I" always takes "have" in the present tense.', '"I" के साथ वर्तमान काल में "have" आता है।'],
+  ['The committee _____ submitted its unanimous report to the Chief.', ['have', 'has', 'are', 'were'], 1, 'A collective noun acting as one unanimous body takes singular "has".', 'एकमत होकर काम करने वाली समिति के लिए singular "has" लगता है।'],
+  ['He _____ to report at the Air Force Selection Board by 0600 hours yesterday.', ['has', 'have', 'had', 'having'], 2, 'Past obligation ("yesterday") uses "had to + V1".', 'भूतकाल की बाध्यता बताने के लिए "had to" आता है।'],
+  ['Hardly _____ the convoy left the base when snow began falling.', ['has', 'have', 'had', 'did'], 2, 'Past Perfect inversion with "Hardly" uses "had".', '"Hardly had + S + V3" भूतकाल की त्वरित घटनाओं के लिए आता है।'],
+  ['The number of applicants for CDS 2026 _____ risen significantly.', ['have', 'has', 'are', 'were'], 1, '"The number of + plural noun" takes singular "has".', '"The number of" के साथ हमेशा singular verb (has) आता है।'],
+  ['A number of officers _____ volunteered for the flood relief sortie.', ['has', 'have', 'is', 'was'], 1, '"A number of + plural noun" means "many" and takes plural "have".', '"A number of" के साथ plural verb (have) लगता है।'],
+  ['You _____ better check the fuel gauge before taxiing.', ['have', 'has', 'had', 'are'], 2, 'Idiom "had better + V1" expresses strong advisability.', '"Had better" का अर्थ "बेहतर होगा कि..." होता है।'],
+  ['She _____ been preparing for NDA GAT for eight months.', ['have', 'has', 'had', 'is'], 1, 'Third-person singular present perfect continuous uses "has".', 'She के साथ "has been + V-ing" का प्रयोग होता है।'],
+  ['If they _____ informed control earlier, the diversion would have been avoided.', ['have', 'has', 'had', 'did'], 2, 'Third conditional if-clause requires "had + V3".', 'Third conditional के if-clause में "had + V3" आता है।'],
+  ['Bread and butter _____ been the staple breakfast in the mess.', ['have', 'has', 'are', 'were'], 1, 'Paired food item representing one single dish takes singular "has".', 'एक ही भोजन को दर्शाने वाले जोड़े (Bread and butter) के साथ "has" आता है।'],
+  ['Ten kilometres _____ to be covered within 45 minutes.', ['have', 'has', 'are', 'were'], 1, 'A fixed distance treated as a single unit takes singular "has".', 'निश्चित दूरी को एक इकाई मानकर singular "has" लगाया जाता है।'],
+  ['_____ any of the squadrons reported radar interference?', ['Have', 'Has', 'Were', 'Are'], 1, '"Any" referring to "any single one" takes "Has" (or plural in informal speech; UPSC prefers singular).', 'एक-एक इकाई के संदर्भ में "Has any..." मानक है।'],
+  ['They _____ no prior warning before the drill began.', ['has', 'have', 'had', 'having'], 2, 'Past possession/experience ("before the drill began") takes "had".', 'भूतकाल के संदर्भ में "had" आता है।'],
+  ['Every boy and every girl in the NCC wing _____ received a certificate.', ['have', 'has', 'are', 'were'], 1, '"Every..." always makes the compound subject singular -> "has".', '"Every" लगने से पूरा subject singular हो जाता है -> "has"।'],
+  ['The poet and statesman _____ passed away.', ['have', 'has', 'are', 'were'], 1, 'One article ("The") before two nouns indicates one person -> singular "has".', 'एक ही व्यक्ति के दो पदों के लिए एक "The" और singular "has" आता है।'],
+  ['The poet and the statesman _____ arrived at the dais.', ['has', 'have', 'is', 'was'], 1, 'Two articles ("The... and the...") indicate two individuals -> plural "have".', 'दोनों पदों से पहले "the" हो तो दो अलग व्यक्ति होते हैं -> "have"।'],
+  ['We _____ to maintain strict radio silence during Phase II.', ['has', 'have', 'is', 'was'], 1, '"We" takes plural "have".', '"We" के साथ "have" का प्रयोग होता है।'],
+]);

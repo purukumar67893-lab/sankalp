@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Aspirant study profile, target exam, and daily learning streak metrics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "targetExam": {
+          "type": "string",
+          "enum": ["CDS", "AFCAT", "NDA", "ALL"]
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "dailyGoal": {
+          "type": "integer"
+        },
+        "todayCompleted": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "targetExam", "streakDays", "dailyGoal", "todayCompleted", "lastActiveDate", "createdAt", "updatedAt"]
+    },
+    "BookmarkItem": {
+      "title": "BookmarkItem",
+      "description": "Saved PYQs, vocabulary words, idioms, OWS, grammar rules, or current affairs notes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["pyq", "vocab", "ows", "idiom", "phrasal", "grammar", "editorial", "current_affairs"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "itemId", "itemType", "title", "subtitle", "createdAt"]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Tracked incorrect attempt for smart revision and weak-topic diagnosis.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "exam": {
+          "type": "string",
+          "enum": ["CDS", "AFCAT", "NDA", "Practice"]
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "questionPrompt": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "selectedOption": {
+          "type": "integer"
+        },
+        "correctOption": {
+          "type": "integer"
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "attempts": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "questionId", "exam", "topic", "questionPrompt", "selectedOption", "correctOption", "explanation", "resolved", "attempts", "createdAt", "updatedAt"]
+    },
+    "MockAttempt": {
+      "title": "MockAttempt",
+      "description": "Completed mock test attempt with topic-level accuracy counts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "exam": {
+          "type": "string",
+          "enum": ["CDS", "AFCAT", "NDA"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "wrongCount": {
+          "type": "integer"
+        },
+        "skippedCount": {
+          "type": "integer"
+        },
+        "accuracyPct": {
+          "type": "number"
+        },
+        "timeSpentSec": {
+          "type": "integer"
+        },
+        "grammarCorrect": { "type": "integer" },
+        "grammarTotal": { "type": "integer" },
+        "errorSpottingCorrect": { "type": "integer" },
+        "errorSpottingTotal": { "type": "integer" },
+        "vocabCorrect": { "type": "integer" },
+        "vocabTotal": { "type": "integer" },
+        "idiomsCorrect": { "type": "integer" },
+        "idiomsTotal": { "type": "integer" },
+        "owsCorrect": { "type": "integer" },
+        "owsTotal": { "type": "integer" },
+        "rcCorrect": { "type": "integer" },
+        "rcTotal": { "type": "integer" },
+        "improvementCorrect": { "type": "integer" },
+        "improvementTotal": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId", "exam", "title", "totalQuestions", "correctCount", "wrongCount",
+        "skippedCount", "accuracyPct", "timeSpentSec", "grammarCorrect", "grammarTotal",
+        "errorSpottingCorrect", "errorSpottingTotal", "vocabCorrect", "vocabTotal",
+        "idiomsCorrect", "idiomsTotal", "owsCorrect", "owsTotal", "rcCorrect",
+        "rcTotal", "improvementCorrect", "improvementTotal", "createdAt"
+      ]
+    },
+    "VocabProgress": {
+      "title": "VocabProgress",
+      "description": "Spaced-repetition mastery record for vocabulary revision.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "wordId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "word": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "masteryLevel": {
+          "type": "integer"
+        },
+        "nextReviewDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "wordId", "word", "masteryLevel", "nextReviewDate", "updatedAt"]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "Admin-curated PYQ or practice question stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "exam": {
+          "type": "string",
+          "enum": ["CDS", "AFCAT", "NDA"]
+        },
+        "year": {
+          "type": "integer"
+        },
+        "paperShift": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Basic", "Moderate", "Exam-Level", "Advanced"]
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["Verified PYQ", "PYQ-Based Practice"]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "options": {
+          "type": "array"
+        },
+        "correctIndex": {
+          "type": "integer"
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 2500
+        },
+        "hindiNote": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "exam", "year", "paperShift", "subject", "topic", "difficulty",
+        "sourceType", "prompt", "options", "correctIndex", "explanation",
+        "hindiNote", "isPublished", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role marker document.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and daily streak progress."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/BookmarkItem" },
+      "description": "User-saved bookmarks across all modules."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "User mistake log for weak-topic analytics and revision."
+    },
+    "/users/{userId}/mockAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/MockAttempt" },
+      "description": "Completed mock tests with topic-wise breakdown."
+    },
+    "/users/{userId}/vocabProgress/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabProgress" },
+      "description": "Daily vocabulary spaced-repetition progress."
+    },
+    "/customQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CustomQuestion" },
+      "description": "Admin-managed PYQ and practice questions."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin marker docs."
+    }
+  }
+}

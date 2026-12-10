@@ -1,0 +1,108 @@
+import { PracticeMCQ } from '../types';
+
+type QTuple = [string, [string, string, string, string], number, string, string];
+
+function hydrate(prefix: string, rows: QTuple[]): PracticeMCQ[] {
+  return rows.map((r, i) => ({
+    id: `${prefix}-${i + 1}`,
+    prompt: r[0],
+    options: r[1],
+    correctIndex: r[2],
+    explanation: r[3],
+    hindiNote: r[4],
+    difficulty: i < 6 ? 'Basic' : i < 14 ? 'Moderate' : 'Exam-Level',
+    sourceType: 'PYQ-Based Practice',
+  }));
+}
+
+export const BE_VERBS_20: PracticeMCQ[] = hydrate('gr-be', [
+  ['I _____ confident that daily revision will sharpen my accuracy.', ['is', 'am', 'are', 'were'], 1, '"I" takes "am" in Simple Present.', '"I" के साथ हमेशा "am" आता है।'],
+  ['Mathematics _____ my strongest subject in the NDA paper.', ['are', 'is', 'were', 'have'], 1, 'Subject names ending in -s ("Mathematics", "Physics", "Statistics") are singular.', 'विषयों के नाम (Mathematics, Physics) एकवचन होते हैं -> "is"।'],
+  ['Fifty thousand rupees _____ a reasonable budget for the trek gear.', ['are', 'were', 'is', 'have'], 2, 'A single sum of money takes singular "is".', 'निश्चित धनराशि को एक इकाई मानकर "is" लगता है।'],
+  ['There _____ two radar stations on that ridge.', ['is', 'are', 'was', 'has'], 1, 'In "There + verb", the verb agrees with the real subject following it ("two radar stations" -> plural).', '"There" के बाद आने वाला verb असली subject (two stations) के अनुसार "are" होगा।'],
+  ['If he _____ present at the briefing yesterday, he would know the route.', ['is', 'was', 'were', 'had been'], 3, 'Unreal past condition ("yesterday") paired with "would know" (mixed) or "had been".', 'भूतकाल की काल्पनिक स्थिति के लिए "had been" प्रयुक्त होता है।'],
+  ['The jury _____ divided in their individual opinions.', ['is', 'was', 'were', 'has been'], 2, 'When members of a collective noun act individually/are divided, use plural ("were").', 'जब समूह के सदस्य अलग-अलग राय रखें ("divided"), तो plural verb (were) आता है।'],
+  ['Either you or he _____ mistaken about the departure time.', ['are', 'is', 'were', 'am'], 1, 'Proximity rule: verb matches "he" -> "is".', '"Either...or" में नज़दीक वाले subject ("he") के अनुसार "is" आएगा।'],
+  ['Many a cadet _____ eager to join the Parachute Regiment.', ['are', 'were', 'is', 'have'], 2, '"Many a + Singular Noun" always takes a singular verb ("is").', '"Many a" के बाद हमेशा singular noun और singular verb (is) आता है।'],
+  ['A great many cadets _____ present for the flag-hoisting ceremony.', ['is', 'was', 'were', 'has'], 2, '"A great many + Plural Noun" takes a plural verb ("were").', '"A great many" के साथ plural verb (were) लगता है।'],
+  ['The quality of these boots _____ exceptional.', ['are', 'were', 'is', 'have'], 2, 'Head noun of the subject phrase is "The quality" (singular) -> "is".', 'Preposition (of) से पहले वाला मुख्य शब्द "quality" एकवचन है -> "is"।'],
+  ['Slow and steady _____ the motto of every endurance runner (state/attribute).', ['are', 'were', 'is', 'have'], 2, 'Two concepts forming one unified idea take singular "is".', 'एक संयुक्त विचार बनाने पर singular verb (is) आता है।'],
+  ['The police _____ investigating the breach near the outer fence.', ['is', 'was', 'are', 'has'], 2, '"Police" and "people" are plural nouns taking plural verbs ("are").', '"Police" हमेशा plural होता है, इसलिए "are" आता है।'],
+  ['Two-thirds of the runway _____ cleared of snow before dawn.', ['were', 'was', 'are', 'have'], 1, 'Fraction + singular uncountable/singular noun ("runway") takes singular ("was").', 'Fraction के बाद singular noun (runway) हो तो singular verb (was) आता है।'],
+  ['Two-thirds of the recruits _____ awarded distinction.', ['was', 'is', 'were', 'has'], 2, 'Fraction + plural countable noun ("recruits") takes plural ("were").', 'Fraction के बाद plural noun (recruits) हो तो plural verb (were) आता है।'],
+  ['Nothing but dense pine trees _____ visible from the watchtower.', ['were', 'are', 'was', 'have'], 2, '"Nothing but + Noun" always takes a singular verb ("was").', '"Nothing but" के बाद हमेशा एकवचन क्रिया (was) लगती है।'],
+  ['The captain, with all his crewmen, _____ on the bridge.', ['are', 'were', 'is', 'have'], 2, '"With" does not compound the subject; verb matches "The captain" (singular).', '"With" से जुड़ने पर verb पहले subject (captain) के अनुसार "is" होगा।'],
+  ['Where _____ my spectacles? I left them on the desk.', ['is', 'was', 'are', 'has'], 2, '"Spectacles" is a plural paired noun -> "are".', '"Spectacles" हमेशा plural होता है -> "are"।'],
+  ['I wish I _____ tall enough to reach the upper rack.', ['am', 'was', 'were', 'been'], 2, 'Unreal wish about present takes "were".', 'काल्पनिक इच्छा के लिए हमेशा "were" का प्रयोग होता है।'],
+  ['You _____ responsible for locking the armoury tonight.', ['is', 'am', 'are', 'was'], 2, '"You" always takes "are/were" (never "is/was").', '"You" के साथ हमेशा "are" या "were" लगता है।'],
+  ['The news from the northern sector _____ encouraging.', ['are', 'were', 'is', 'have'], 2, '"News" is uncountable singular -> "is".', '"News" एकवचन है -> "is"।'],
+]);
+
+export const SVA_20: PracticeMCQ[] = hydrate('gr-sva', [
+  ['One of the best pilots in the squadron _____ selected for test flying.', ['were', 'are', 'was', 'have been'], 2, '"One of the + Plural Noun" takes a SINGULAR verb ("was").', '"One of the + Plural Noun" के साथ हमेशा Singular Verb (was) आता है।'],
+  ['He is one of those officers who never _____ under pressure.', ['panics', 'panic', 'has panicked', 'is panicking'], 1, 'After "one of those [plural noun] who...", the verb agrees with the plural antecedent ("officers" -> "panic").', '"One of those + Plural Noun + who" में verb "who" से पहले वाले plural noun (officers) के अनुसार "panic" होगा।'],
+  ['More than one cadet _____ volunteered for the expedition.', ['have', 'were', 'has', 'are'], 2, '"More than one + Singular Noun" takes a singular verb ("has").', '"More than one" के साथ हमेशा singular verb (has) लगता है।'],
+  ['More cadets than one _____ volunteered for the expedition.', ['has', 'was', 'have', 'is'], 2, '"More + Plural Noun + than one" takes a plural verb ("have").', '"More + Plural Noun + than one" में plural verb (have) आता है।'],
+  ['Not only the soldiers but also their commander _____ commended.', ['were', 'are', 'was', 'have been'], 2, 'With "Not only... but also", verb agrees with the nearer subject ("commander" -> singular).', '"Not only... but also" में पास वाले subject (commander) के अनुसार "was" आएगा।'],
+  ['Each soldier and each medic _____ carrying a GPS tracker.', ['are', 'were', 'is', 'have'], 2, '"Each ... and each ..." always takes a singular verb ("is").', '"Each" लगने पर क्रिया हमेशा एकवचन (is) होती है।'],
+  ['The rich _____ not always understand the hardships of frontier life.', ['does', 'do', 'is', 'has'], 1, '"The + Adjective" ("The rich", "The brave") denotes a plural class and takes a plural verb ("do").', '"The + Adjective" पूरे वर्ग को दर्शाता है और plural verb (do) लेता है।'],
+  ['Time and tide _____ for no man.', ['waits', 'wait', 'is waiting', 'has waited'], 1, 'Standard proverb / two distinct forces: "Time and tide wait for no man".', 'प्रसिद्ध लोकोक्ति "Time and tide wait for no man" में plural "wait" मान्य है।'],
+  ['The Rise and Fall of Empires _____ a fascinating historical text.', ['are', 'were', 'is', 'have'], 2, 'Book/document titles take a singular verb ("is").', 'पुस्तक या रचना का शीर्षक हमेशा एकवचन होता है -> "is"।'],
+  ['Every one of the rifles _____ been zeroed at 100 metres.', ['have', 'has', 'are', 'were'], 1, '"Every one of + plural noun" takes singular "has".', '"Every one of" के साथ हमेशा singular verb (has) लगता है।'],
+  ['A series of joint naval drills _____ scheduled for August.', ['are', 'were', 'is', 'have'], 2, '"A series of + plural noun" takes singular "is".', '"A series of / A team of / A herd of" के साथ singular verb (is) आता है।'],
+  ['The majority of the cadets _____ cleared the obstacle course.', ['has', 'is', 'have', 'was'], 2, '"The majority of + plural noun" takes plural "have".', '"The majority of + plural noun" के साथ plural verb (have) लगता है।'],
+  ['Gulliver’s Travels _____ written by Jonathan Swift.', ['were', 'are', 'was', 'have'], 2, 'Title of a book -> singular "was".', 'पुस्तक के नाम के साथ singular "was" आता है।'],
+  ['Neither of these two routes _____ safe during landslides.', ['are', 'were', 'is', 'have'], 2, '"Neither of" takes singular "is".', '"Neither of" के साथ एकवचन क्रिया (is) लगती है।'],
+  ['Ten miles _____ a short march for trained commandos.', ['are', 'were', 'is', 'have'], 2, 'Single measure of distance -> singular "is".', 'निश्चित दूरी के लिए एकवचन (is) का प्रयोग होता है।'],
+  ['Five hundred rupees _____ been spent on stationery.', ['have', 'has', 'are', 'were'], 1, 'Single amount as one sum -> "has".', 'एक राशि के रूप में "has" आएगा।'],
+  ['What I say and what I do _____ entirely my responsibility.', ['is', 'are', 'was', 'has'], 1, 'Two distinct noun clauses joined by "and" take plural "are".', 'दो अलग-अलग clauses "and" से जुड़कर plural (are) लेते हैं।'],
+  ['No cadet and no instructor _____ allowed outside after 2200 hours.', ['are', 'were', 'is', 'have'], 2, '"No X and no Y" takes a singular verb ("is").', '"No + Singular Noun" दोहराए जाने पर भी singular verb (is) आता है।'],
+  ['Statistics _____ that accuracy improves with error logging.', ['show', 'shows', 'is showing', 'was showing'], 0, 'When "Statistics" means numerical data/figures (not the academic subject), it takes plural ("show").', 'जब Statistics का अर्थ आँकड़े (data) हो, तो plural verb (show) आता है।'],
+  ['The United States _____ conducting joint maritime exercises.', ['are', 'were', 'is', 'have'], 2, 'Country names ending in -s take singular "is".', 'देश के नाम (The United States) के साथ singular verb (is) आता है।'],
+]);
+
+export const PARALLELISM_20: PracticeMCQ[] = hydrate('gr-para', [
+  ['Choose the parallel sentence:', ['She likes swimming, cycling, and to hike.', 'She likes swimming, cycling, and hiking.', 'She likes to swim, cycling, and hiking.', 'She likes swim, cycle, and hiking.'], 1, 'All three items must be gerunds: swimming, cycling, hiking.', 'तीनों क्रियाएं समान रूप (Gerund: V-ing) में होनी चाहिए।'],
+  ['The syllabus covers grammar, vocabulary, and _____.', ['how to read fast', 'reading comprehension', 'to comprehend reading', 'read passages'], 1, 'Pair noun phrases cleanly: grammar, vocabulary, reading comprehension.', 'तीनों noun phrases होने से वाक्य संतुलित बनता है।'],
+  ['He is not only disciplined _____ also courageous.', ['and', 'but', 'yet', 'or'], 1, 'Correlative pair is "not only ... but also".', '"Not only" की जोड़ी हमेशा "but also" के साथ बनती है।'],
+  ['Select the correctly structured sentence:', ['The officer spoke clearly, calmly, and with confidence.', 'The officer spoke clearly, calmly, and confidently.', 'The officer spoke clear, calmly, and confident.', 'The officer spoke with clarity, calmly, and confident.'], 1, 'Match all three adverbs: clearly, calmly, confidently.', 'तीनों क्रिया-विशेषण (adverbs) समान रूप में होने चाहिए।'],
+  ['Cadets must learn both to follow orders _____ to lead teams.', ['and', 'or', 'but', 'nor'], 0, 'Correlative pair is "both ... and".', '"Both" के साथ हमेशा "and" का प्रयोग होता है।'],
+  ['Preferring tactical patience _____ hasty aggression saved the patrol.', ['than', 'over', 'to', 'against'], 2, 'Parallel comparison with "preferring" takes "to".', 'Prefer के साथ तुलना में "to" आता है।'],
+  ['To err is human; _____ is divine.', ['forgive', 'forgiving', 'to forgive', 'forgiveness'], 2, 'Infinitive balanced with infinitive: "To err ... to forgive".', '"To err" के समानांतर "to forgive" सही है।'],
+  ['Either submit the report on time _____ explain the delay in writing.', ['and', 'nor', 'or', 'but'], 2, '"Either" pairs with "or".', '"Either" के साथ हमेशा "or" आता है।'],
+  ['Neither the radar operator _____ the air traffic controller noticed the blip.', ['or', 'nor', 'and', 'but'], 1, '"Neither" pairs with "nor".', '"Neither" के साथ हमेशा "nor" लगता है।'],
+  ['Identify the flaw-free parallel sentence:', ['The mission required stealth, speed, and to stay silent.', 'The mission required stealth, speed, and silence.', 'The mission required stealthy, speed, and silence.', 'The mission required stealth, moving fast, and silence.'], 1, 'Three pure nouns: stealth, speed, silence.', 'तीनों संज्ञाएं (stealth, speed, silence) समानांतर हैं।'],
+  ['The instructor warned us against skipping drills and _____ late.', ['to sleep', 'sleeping', 'sleep', 'slept'], 1, 'After preposition "against", balance two gerunds: skipping and sleeping.', '"against" के बाद दोनों gerunds (skipping, sleeping) होंगे।'],
+  ['He would rather resign _____ compromise his integrity.', ['to', 'than', 'from', 'over'], 1, '"Would rather ... than" links two bare infinitives cleanly.', '"Would rather" के साथ हमेशा "than" आता है।'],
+  ['She was praised for her honesty, her diligence, and _____.', ['being humble', 'her humility', 'how humble she was', 'to be humble'], 1, 'Match "her honesty", "her diligence", and "her humility".', 'तीनों "her + noun" रूप में होने चाहिए।'],
+  ['Between _____ early and arriving late, choose punctuality.', ['leaving', 'to leave', 'leave', 'left'], 0, 'After "Between", match gerund "leaving" with "arriving".', '"Between" के बाद दोनों V-ing (leaving, arriving) समानांतर हैं।'],
+  ['The new rifle is lighter, faster to reload, and _____ than the old model.', ['more accurate', 'most accurate', 'accuracy', 'accurately'], 0, 'Balance three comparative adjectives: lighter, faster, more accurate.', 'तीनों comparative adjectives होने चाहिए।'],
+  ['Not only did she top the written test _____ won the best cadet trophy.', ['but also she', 'but she also', 'and she also', 'than she also'], 1, 'After inversion "Not only did she...", follow with "but she also + V2".', 'Inversion वाले वाक्य में "but she also" का क्रम सही बैठता है।'],
+  ['The briefing was concise, informative, and _____.', ['of great help', 'helpful', 'helping', 'helped'], 1, 'Balance three adjectives: concise, informative, helpful.', 'तीनों adjectives (विशेषण) समानांतर हैं।'],
+  ['They marched across rivers, over ridges, and _____ dense valleys.', ['through', 'they crossed', 'crossing', 'to cross'], 0, 'Balance three prepositional phrases: across rivers, over ridges, through valleys.', 'तीनों prepositional phrases होने चाहिए।'],
+  ['The commander asked whether the supplies had arrived and _____ the perimeter was secure.', ['that', 'whether', 'if or not', 'what'], 1, 'Parallel indirect questions: "whether ... and whether ...".', 'समानांतर उपवाक्यों में "whether ... and whether" स्पष्टता देता है।'],
+  ['Reading daily editorials improves comprehension, expands vocabulary, and _____ analytical writing.', ['sharpens', 'sharpening', 'to sharpen', 'sharpened'], 0, 'Balance three third-person singular verbs: improves, expands, sharpens.', 'तीनों मुख्य क्रियाएं (improves, expands, sharpens) समानांतर हैं।'],
+]);
+
+export const CONFUSING_PAIRS_20: PracticeMCQ[] = hydrate('gr-conf', [
+  ['The artillery battery remained _____ while _____ supplies arrived.', ['stationery / stationary', 'stationary / stationery', 'stationed / stationer', 'static / stationery'], 1, 'Stationary = not moving; Stationery = paper/office supplies.', 'Stationary (स्थिर) और Stationery (लेखन सामग्री)।'],
+  ['Good mentorship _____ every aspect of a cadet’s confidence; its _____ lasts a lifetime.', ['effects / affect', 'affects / effect', 'effects / effect', 'affects / affect'], 1, '"Affect" (verb) = influence; "Effect" (noun) = result.', 'Affect प्रायः क्रिया (प्रभावित करना) और Effect संज्ञा (परिणाम) है।'],
+  ['A red beret _____ a dark olive uniform effectively.', ['compliments', 'complements', 'complimented', 'complementary'], 1, '"Complement" = completes/enhances; "Compliment" = praise.', 'Complement (पूरक बनना) और Compliment (प्रशंसा करना)।'],
+  ['The judge must remain _____, never _____, during the inquiry.', ['uninterested / disinterested', 'disinterested / uninterested', 'interested / uninterested', 'partial / disinterested'], 1, '"Disinterested" = impartial/unbiased; "Uninterested" = bored.', 'Disinterested = निष्पक्ष; Uninterested = अरुचिकर/बोर।'],
+  ['Please verify the _____ of the commanding officer before signing.', ['principle', 'principal', 'principals', 'principled'], 1, '"Principal" = main/head person; "Principle" = moral rule/law.', 'Principal (प्रमुख व्यक्ति) और Principle (सिद्धांत)।'],
+  ['The scout made a _____ observation without revealing sensitive details.', ['discrete', 'discreet', 'discretion', 'discreetly'], 1, '"Discreet" = tactful/careful; "Discrete" = separate/distinct.', 'Discreet = सावधान/विवेकी; Discrete = अलग/पृथक।'],
+  ['Heavy monsoon rains may _____ the scheduled air drop.', ['imminent', 'eminent', 'impede', 'elicit'], 2, '"Impede" = obstruct; also distinguish "Eminent" (famous) vs "Imminent" (about to happen).', 'Impede = बाधा डालना।'],
+  ['An _____ scientist was invited to address the NDA cadets.', ['imminent', 'eminent', 'emanant', 'immanent'], 1, '"Eminent" = distinguished/famous; "Imminent" = impending.', 'Eminent = प्रसिद्ध/प्रतिष्ठित; Imminent = आसन्न।'],
+  ['The sudden storm posed an _____ threat to the coastal convoy.', ['eminent', 'imminent', 'immune', 'immense'], 1, '"Imminent" = about to happen very soon.', 'Imminent का अर्थ "तुरंत घटित होने वाला" है।'],
+  ['The interrogator tried to _____ information without breaking protocol.', ['illicit', 'elicit', 'solicit', 'explicit'], 1, '"Elicit" (verb) = draw out info; "Illicit" (adj) = illegal.', 'Elicit = जानकारी निकालना; Illicit = अवैध।'],
+  ['Border patrols intercepted an _____ shipment of contraband.', ['elicit', 'illicit', 'implicit', 'explicit'], 1, '"Illicit" = unlawful/forbidden.', 'Illicit का अर्थ अवैध/गैरकानूनी है।'],
+  ['Check your _____ regularly so you don’t _____ important documents.', ['loose / lose', 'lose / loose', 'loss / lose', 'loosen / loss'], 0, '"Loose" (adj) = not tight; "Lose" (verb) = misplace/fail to win.', 'Loose (ढीला) और Lose (खोना)।'],
+  ['The senior officer gave wise _____ to the newly commissioned lieutenants.', ['council', 'counsel', 'councils', 'counsellor'], 1, '"Counsel" = advice (or advisor); "Council" = an assembly/committee.', 'Counsel = सलाह; Council = परिषद/सभा।'],
+  ['Always _____ credible reports when writing an analytical essay.', ['site', 'sight', 'cite', 'scent'], 2, '"Cite" = quote/reference; "Site" = location; "Sight" = vision.', 'Cite = उद्धृत करना; Site = स्थान; Sight = दृष्टि।'],
+  ['The hikers noticed a steep _____ after reaching the mountain pass.', ['decent', 'dissent', 'descent', 'descend'], 2, '"Descent" = downward slope; "Dissent" = disagreement; "Decent" = proper.', 'Descent = ढलान/उतराई; Dissent = असहमति; Decent = सभ्य।'],
+  ['Two members voiced strong _____ against the hasty proposal.', ['descent', 'dissent', 'decent', 'distend'], 1, '"Dissent" = official disagreement.', 'Dissent का अर्थ विरोध या असहमति है।'],
+  ['Don’t _____ your guard even when the terrain looks peaceful.', ['altar', 'alter', 'allude', 'elude'], 1, '"Alter" = change; "Altar" = sacred table.', 'Alter = बदलना; Altar = वेदी।'],
+  ['The suspect managed to _____ capture by crossing the ridge at night.', ['allude', 'elude', 'illude', 'delude'], 1, '"Elude" = evade/escape; "Allude" = refer indirectly.', 'Elude = बच निकलना; Allude = अप्रत्यक्ष संकेत करना।'],
+  ['You should _____ good habits early in academy training.', ['adapt', 'adopt', 'adept', 'adhere'], 1, '"Adopt" = take up/accept; "Adapt" = adjust; "Adept" = skilled.', 'Adopt = अपनाना; Adapt = ढालना; Adept = निपुण।'],
+  ['She is _____ in reading topographic contour maps.', ['adopt', 'adapt', 'adept', 'adverse'], 2, '"Adept in/at" = highly skilled.', 'Adept का अर्थ किसी काम में कुशल/निपुण होना है।'],
+]);

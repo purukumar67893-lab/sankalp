@@ -1,0 +1,6 @@
+{
+  "name": "Sankalp Defence Academy — CDS, AFCAT & NDA 2026",
+  "description": "Structured CDS, AFCAT, and NDA (2024–2026) preparation platform featuring PYQ analytics, English grammar, error spotting, 1000+ vocabulary root system, 500+ idioms, editorial analysis, 2026 defence current affairs, mock tests, and smart revision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
