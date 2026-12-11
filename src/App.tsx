@@ -34,7 +34,7 @@ import { GrammarHub } from './components/GrammarHub';
 import { HomeDashboard } from './components/HomeDashboard';
 import { MockTestHub } from './components/MockTestHub';
 import { OwsAndIdiomsHub } from './components/OwsAndIdiomsHub';
-import { PdfLibraryHub } from './components/PdfLibraryHub';
+import { PdfLibraryHub, PdfSelectionRequest } from './components/PdfLibraryHub';
 import { PhrasalVerbsHub } from './components/PhrasalVerbsHub';
 import { PyqDatabaseHub } from './components/PyqDatabaseHub';
 import { ReadingEditorialHub } from './components/ReadingEditorialHub';
@@ -43,6 +43,8 @@ import { StudyProvider, useStudy } from './context/StudyContext';
 import { CURRENT_AFFAIRS_2026 } from './data/currentAffairs';
 import { IDIOMS_DB } from './data/idioms';
 import { ONE_WORD_SUBSTITUTIONS } from './data/oneWord';
+import { OXFORD_3000_WORDS } from './data/oxford3000';
+import { OXFORD_GRAMMAR_CHAPTERS } from './data/oxfordGrammarGuide';
 import { BUILTIN_PDF_LIBRARY } from './data/pdfLibrary';
 import { PHRASAL_VERBS } from './data/phrasalVerbs';
 import { PYQ_ITEMS } from './data/pyqs';
@@ -103,6 +105,7 @@ function AcademyShell() {
     }
   });
   const [globalQuery, setGlobalQuery] = useState('');
+  const [pdfRequest, setPdfRequest] = useState<PdfSelectionRequest | null>(null);
 
   const { user, signInWithGoogle, logout, syncError } = useStudy();
 
@@ -127,15 +130,32 @@ function AcademyShell() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openPdfBook = (bookId: string, page = 1) => {
+    setPdfRequest({ bookId, page, nonce: Date.now() });
+    navigateTo('pdf-library');
+  };
+
   const quickSearchResults = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
     if (q.length < 2) return [];
-    const results: { label: string; sub: string; target: NavSectionId }[] = [];
+    const results: { label: string; sub: string; target: NavSectionId; pdfBookId?: string; pdfPage?: number }[] = [];
 
     VOCABULARY_DB.filter((v) => v.word.toLowerCase().includes(q))
       .slice(0, 3)
       .forEach((v) =>
         results.push({ label: `Vocab: ${v.word}`, sub: `${v.meaningEn} (${v.meaningHi})`, target: 'vocabulary' })
+      );
+
+    OXFORD_3000_WORDS.filter((w) => w.word.toLowerCase().includes(q))
+      .slice(0, 2)
+      .forEach((w) =>
+        results.push({
+          label: `Oxford 3000: ${w.word}`,
+          sub: `${w.grammarInfo} · PDF p.${w.page}`,
+          target: 'pdf-library',
+          pdfBookId: 'pdf-oxford-3000',
+          pdfPage: w.page,
+        })
       );
 
     IDIOMS_DB.filter((i) => i.idiom.toLowerCase().includes(q))
@@ -168,12 +188,29 @@ function AcademyShell() {
         results.push({ label: `${p.exam} ${p.year} PYQ: ${p.topic}`, sub: p.prompt.slice(0, 90), target: 'pyq-db' })
       );
 
+    OXFORD_GRAMMAR_CHAPTERS.filter(
+      (ch) =>
+        ch.title.toLowerCase().includes(q) ||
+        ch.summary.toLowerCase().includes(q) ||
+        ch.examRules.some((r) => r.toLowerCase().includes(q))
+    )
+      .slice(0, 2)
+      .forEach((ch) =>
+        results.push({
+          label: `Oxford Grammar Ch ${ch.chapter}: ${ch.title}`,
+          sub: `${ch.sectionRange} · PDF p.${ch.pdfPage}`,
+          target: 'pdf-library',
+          pdfBookId: 'pdf-oxford-guide-grammar',
+          pdfPage: ch.pdfPage,
+        })
+      );
+
     BUILTIN_PDF_LIBRARY.filter(
       (b) => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.category.toLowerCase().includes(q)
     )
       .slice(0, 2)
       .forEach((b) =>
-        results.push({ label: `PDF: ${b.title}`, sub: b.subtitle, target: 'pdf-library' })
+        results.push({ label: `PDF: ${b.title}`, sub: b.subtitle, target: 'pdf-library', pdfBookId: b.id, pdfPage: 1 })
       );
 
     return results.slice(0, 8);
@@ -182,9 +219,9 @@ function AcademyShell() {
   const renderSection = () => {
     switch (activeSection) {
       case 'home':
-        return <HomeDashboard onNavigate={navigateTo} />;
+        return <HomeDashboard onNavigate={navigateTo} onOpenPdf={openPdfBook} />;
       case 'daily-update':
-        return <DailyUpdateHub onNavigate={navigateTo} />;
+        return <DailyUpdateHub onNavigate={navigateTo} onOpenPdf={openPdfBook} />;
       case 'cds':
         return <ExamPrepHub exam="CDS" onNavigate={navigateTo} />;
       case 'afcat':
@@ -192,11 +229,11 @@ function AcademyShell() {
       case 'nda':
         return <ExamPrepHub exam="NDA" onNavigate={navigateTo} />;
       case 'grammar':
-        return <GrammarHub />;
+        return <GrammarHub onOpenPdf={openPdfBook} />;
       case 'error-spotting':
         return <ErrorSpottingHub />;
       case 'vocabulary':
-        return <VocabularyHub />;
+        return <VocabularyHub onOpenPdf={openPdfBook} />;
       case 'ows':
         return <OwsAndIdiomsHub mode="ows" />;
       case 'idioms':
@@ -208,7 +245,7 @@ function AcademyShell() {
       case 'editorial':
         return <ReadingEditorialHub mode="editorial" />;
       case 'pdf-library':
-        return <PdfLibraryHub />;
+        return <PdfLibraryHub selectedRequest={pdfRequest} />;
       case 'current-affairs':
         return <CurrentAffairsHub />;
       case 'pyq-db':
@@ -222,7 +259,7 @@ function AcademyShell() {
       case 'admin':
         return <AdminPanel />;
       default:
-        return <HomeDashboard onNavigate={navigateTo} />;
+        return <HomeDashboard onNavigate={navigateTo} onOpenPdf={openPdfBook} />;
     }
   };
 
@@ -324,7 +361,11 @@ function AcademyShell() {
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => navigateTo(res.target)}
+                      onClick={() =>
+                        res.pdfBookId
+                          ? openPdfBook(res.pdfBookId, res.pdfPage || 1)
+                          : navigateTo(res.target)
+                      }
                       className="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800"
                     >
                       <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">

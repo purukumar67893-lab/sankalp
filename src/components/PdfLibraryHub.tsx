@@ -7,10 +7,26 @@ import {
   FolderPlus,
   Link2,
   NotebookPen,
+  Search,
   Trash2,
   Upload,
 } from 'lucide-react';
+import { OXFORD_3000_WORDS } from '../data/oxford3000';
+import {
+  OXFORD_GRAMMAR_CHAPTERS,
+  OXFORD_GRAMMAR_GLOSSARY,
+} from '../data/oxfordGrammarGuide';
 import { BUILTIN_PDF_LIBRARY, PdfBookResource } from '../data/pdfLibrary';
+
+export interface PdfSelectionRequest {
+  bookId: string;
+  page: number;
+  nonce: number;
+}
+
+interface PdfLibraryHubProps {
+  selectedRequest?: PdfSelectionRequest | null;
+}
 
 interface StoredCustomPdfMeta {
   id: string;
@@ -26,7 +42,7 @@ interface StoredCustomPdfMeta {
 const CUSTOM_PDF_STORAGE_KEY = 'sda_custom_pdfs_v1';
 const PDF_NOTES_STORAGE_KEY = 'sda_pdf_study_notes_v1';
 
-export function PdfLibraryHub() {
+export function PdfLibraryHub({ selectedRequest }: PdfLibraryHubProps) {
   const [customPdfs, setCustomPdfs] = useState<StoredCustomPdfMeta[]>(() => {
     try {
       const raw = localStorage.getItem(CUSTOM_PDF_STORAGE_KEY);
@@ -51,9 +67,13 @@ export function PdfLibraryHub() {
   const [categoryFilter, setCategoryFilter] = useState<
     'All' | PdfBookResource['category']
   >('All');
-  const [selectedId, setSelectedId] = useState<string>(BUILTIN_PDF_LIBRARY[0].id);
-  const [activePage, setActivePage] = useState<number>(1);
-  const [pageInput, setPageInput] = useState<string>('1');
+  const [selectedId, setSelectedId] = useState<string>(
+    selectedRequest?.bookId || BUILTIN_PDF_LIBRARY[0].id
+  );
+  const [activePage, setActivePage] = useState<number>(selectedRequest?.page || 1);
+  const [pageInput, setPageInput] = useState<string>(String(selectedRequest?.page || 1));
+  const [oxfordInlineView, setOxfordInlineView] = useState(false);
+  const [oxfordInlineQuery, setOxfordInlineQuery] = useState('');
   const [showAddForm, setShowAddForm] = useState(false);
   const [linkTitle, setLinkTitle] = useState('');
   const [linkUrl, setLinkUrl] = useState('');
@@ -62,6 +82,16 @@ export function PdfLibraryHub() {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const blobUrlsRef = useRef<string[]>([]);
+
+  useEffect(() => {
+    if (!selectedRequest) return;
+    setCategoryFilter('All');
+    setSelectedId(selectedRequest.bookId);
+    const safePg = Math.max(1, Math.min(2000, Math.round(selectedRequest.page || 1)));
+    setActivePage(safePg);
+    setPageInput(String(safePg));
+    setOxfordInlineView(false);
+  }, [selectedRequest]);
 
   useEffect(() => {
     try {
@@ -122,7 +152,46 @@ export function PdfLibraryHub() {
     setSelectedId(book.id);
     setActivePage(1);
     setPageInput('1');
+    setOxfordInlineView(false);
   };
+
+  const oxfordFilteredWords = useMemo(() => {
+    if (activeBook.id !== 'pdf-oxford-3000') return [];
+    const q = oxfordInlineQuery.trim().toLowerCase();
+    return OXFORD_3000_WORDS.filter((w) => {
+      if (q) {
+        return (
+          w.word.toLowerCase().includes(q) ||
+          w.grammarInfo.toLowerCase().includes(q)
+        );
+      }
+      return w.page === Math.min(11, Math.max(1, activePage));
+    });
+  }, [activeBook.id, activePage, oxfordInlineQuery]);
+
+  const oxfordFilteredChapters = useMemo(() => {
+    if (activeBook.id !== 'pdf-oxford-guide-grammar') return [];
+    const q = oxfordInlineQuery.trim().toLowerCase();
+    if (!q) return OXFORD_GRAMMAR_CHAPTERS;
+    return OXFORD_GRAMMAR_CHAPTERS.filter(
+      (ch) =>
+        ch.title.toLowerCase().includes(q) ||
+        ch.summary.toLowerCase().includes(q) ||
+        ch.part.toLowerCase().includes(q) ||
+        ch.sectionRange.toLowerCase().includes(q) ||
+        `ch ${ch.chapter}`.includes(q) ||
+        ch.examRules.some((r) => r.toLowerCase().includes(q))
+    );
+  }, [activeBook.id, oxfordInlineQuery]);
+
+  const oxfordFilteredGlossary = useMemo(() => {
+    if (activeBook.id !== 'pdf-oxford-guide-grammar') return [];
+    const q = oxfordInlineQuery.trim().toLowerCase();
+    if (!q) return [];
+    return OXFORD_GRAMMAR_GLOSSARY.filter(
+      (g) => g.term.toLowerCase().includes(q) || g.definition.toLowerCase().includes(q)
+    );
+  }, [activeBook.id, oxfordInlineQuery]);
 
   const handleJumpPage = (page: number) => {
     const safePage = Math.max(1, Math.min(2000, Math.round(page)));
@@ -443,6 +512,25 @@ export function PdfLibraryHub() {
                   </button>
                 </form>
 
+                {(activeBook.id === 'pdf-oxford-3000' ||
+                  activeBook.id === 'pdf-oxford-guide-grammar') && (
+                  <button
+                    type="button"
+                    onClick={() => setOxfordInlineView((v) => !v)}
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      oxfordInlineView
+                        ? 'bg-amber-500 text-slate-950 border-transparent'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-500'
+                    }`}
+                  >
+                    {oxfordInlineView
+                      ? 'Show PDF Viewer'
+                      : activeBook.id === 'pdf-oxford-3000'
+                      ? 'Searchable Text View'
+                      : 'Chapter Index View'}
+                  </button>
+                )}
+
                 {activeBook.url && (
                   <>
                     <a
@@ -488,15 +576,190 @@ export function PdfLibraryHub() {
               ))}
             </div>
 
-            {/* Embedded PDF Frame */}
-            {iframeSrc ? (
+            {/* Embedded PDF Frame or Inline Searchable View */}
+            {activeBook.id === 'pdf-oxford-3000' && oxfordInlineView ? (
+              <div className="p-4 sm:p-5 space-y-4 max-h-[620px] overflow-y-auto bg-slate-50/50 dark:bg-slate-950">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative flex-1 min-w-[220px]">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={oxfordInlineQuery}
+                      onChange={(e) => setOxfordInlineQuery(e.target.value)}
+                      placeholder="Filter all 3,000 words (or clear to view active PDF page)..."
+                      className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    {oxfordInlineQuery.trim()
+                      ? `${oxfordFilteredWords.length} matches across all 11 pages`
+                      : `PDF Page ${Math.min(11, Math.max(1, activePage))} / 11 · ${oxfordFilteredWords.length} words`}
+                  </span>
+                </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {oxfordFilteredWords.slice(0, 180).map((entry) => (
+                    <div
+                      key={entry.id}
+                      className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                          {entry.word}
+                        </span>
+                        <span className="font-mono text-[11px] text-amber-700 dark:text-amber-400 shrink-0 tabular-nums">
+                          {entry.levels.join('/')} · p.{entry.page}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        {entry.grammarInfo}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : activeBook.id === 'pdf-oxford-guide-grammar' && oxfordInlineView ? (
+              <div className="p-4 sm:p-5 space-y-4 max-h-[620px] overflow-y-auto bg-slate-50/50 dark:bg-slate-950">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative flex-1 min-w-[220px]">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={oxfordInlineQuery}
+                      onChange={(e) => setOxfordInlineQuery(e.target.value)}
+                      placeholder="Search all 40 chapters, grammar rules, or glossary terms..."
+                      className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    {oxfordFilteredChapters.length} / 40 Chapters · 453 PDF Pages
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {oxfordFilteredChapters.map((ch) => (
+                    <div
+                      key={ch.id}
+                      className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-mono text-[11px] text-amber-700 dark:text-amber-400 tabular-nums">
+                            {ch.part} · {ch.sectionRange} · Book p.{ch.bookPage}
+                          </p>
+                          <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                            Chapter {ch.chapter}: {ch.title}
+                          </h3>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleJumpPage(ch.pdfPage);
+                            setOxfordInlineView(false);
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold hover:bg-amber-400 whitespace-nowrap shrink-0 tabular-nums"
+                        >
+                          Open PDF p.{ch.pdfPage} →
+                        </button>
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {ch.summary}
+                      </p>
+                      <ul className="space-y-1 pt-1">
+                        {ch.examRules.slice(0, 2).map((rule, rIdx) => (
+                          <li
+                            key={rIdx}
+                            className="text-[11px] sm:text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
+                          >
+                            • {rule}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                {oxfordFilteredGlossary.length > 0 && (
+                  <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                        Glossary Matches ({oxfordFilteredGlossary.length})
+                      </h4>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          handleJumpPage(404);
+                          setOxfordInlineView(false);
+                        }}
+                        className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
+                      >
+                        Open Glossary PDF p.404 →
+                      </button>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-2.5">
+                      {oxfordFilteredGlossary.slice(0, 12).map((g) => (
+                        <div
+                          key={g.term}
+                          className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                        >
+                          <p className="text-xs font-bold text-slate-900 dark:text-white">
+                            {g.term}{' '}
+                            {g.ref && (
+                              <span className="font-mono font-normal text-amber-700 dark:text-amber-400">
+                                ({g.ref})
+                              </span>
+                            )}
+                          </p>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                            {g.definition}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : iframeSrc ? (
               <div className="bg-slate-100 dark:bg-slate-950 h-[620px] w-full">
-                <iframe
+                <object
                   key={`${activeBook.id}-${activePage}`}
-                  src={iframeSrc}
-                  title={activeBook.title}
-                  className="w-full h-full border-0"
-                />
+                  data={iframeSrc}
+                  type="application/pdf"
+                  aria-label={activeBook.title}
+                  className="w-full h-full"
+                >
+                  <div className="h-full flex flex-col items-center justify-center p-8 text-center space-y-3">
+                    <FileText className="w-9 h-9 text-amber-600 dark:text-amber-400" />
+                    <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                      Inline PDF plugin is blocked in this browser frame
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md">
+                      Open {activeBook.title} in a full tab or download it directly.
+                      {activeBook.id === 'pdf-oxford-3000' &&
+                        ' You can also switch to Searchable Text View above to browse all words inline.'}
+                      {activeBook.id === 'pdf-oxford-guide-grammar' &&
+                        ' You can also switch to Chapter Index View above to browse all 40 chapters and key rules inline.'}
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-2.5 pt-1">
+                      <a
+                        href={activeBook.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        Open PDF in New Tab
+                      </a>
+                      <a
+                        href={activeBook.url}
+                        download
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        Download PDF
+                      </a>
+                    </div>
+                  </div>
+                </object>
               </div>
             ) : (
               <div className="p-10 text-center space-y-3">

@@ -42,12 +42,15 @@ export const BUILTIN_PDF_LIBRARY: PdfBookResource[] = [
     url: '/assets/aistudio/Oxford-Guide-to-English-Grammar_6a2080f6.pdf',
     examRelevance: 'CDS Parts of Speech, Conditionals, Prepositions & Error Spotting',
     description:
-      'Detailed systematic reference covering clause structure, finite/non-finite verbs, modal auxiliaries, prepositions, relative clauses, and standard British-Indian exam grammar conventions.',
+      'Detailed 40-chapter reference covering clause structure, finite/non-finite verbs, modal auxiliaries, passive voice, prepositions, conditionals, relative clauses, irregular forms, and British-Indian exam grammar.',
     quickJumps: [
-      { label: 'Contents & Index', page: 3 },
-      { label: 'Verbs & Tenses', page: 75 },
-      { label: 'Conditionals & Modals', page: 113 },
-      { label: 'Prepositions & Phrasal Usage', page: 283 },
+      { label: 'Contents', page: 3 },
+      { label: 'Verbs & Tenses', page: 82 },
+      { label: 'Modal Verbs & Passive', page: 120 },
+      { label: 'Nouns & Agreement', page: 182 },
+      { label: 'Prepositions & Phrasal Verbs', page: 293 },
+      { label: 'Conditionals & Relative Clauses', page: 340 },
+      { label: 'Glossary & Index', page: 404 },
     ],
     isBuiltIn: true,
   },
@@ -71,3 +74,145 @@ export const BUILTIN_PDF_LIBRARY: PdfBookResource[] = [
     isBuiltIn: true,
   },
 ];
+
+export interface GrammarBookReference {
+  bookId: 'pdf-oxford-guide-grammar' | 'pdf-wren-and-martin' | 'pdf-oxford-3000';
+  bookTitle: string;
+  chapterLabel: string;
+  page: number;
+}
+
+export const GRAMMAR_BOOK_REFERENCES: Record<string, GrammarBookReference[]> = {
+  tenses: [
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 9–10: Tenses & The Future',
+      page: 89,
+    },
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Uses of Tenses & Sequence',
+      page: 78,
+    },
+  ],
+  prepositions: [
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 27–28: Prepositions & Phrasal Usage',
+      page: 293,
+    },
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Prepositions & Words Followed by Prepositions',
+      page: 118,
+    },
+  ],
+  'singular-plural': [
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'The Noun: Number (Singular & Plural)',
+      page: 15,
+    },
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 38: Irregular Noun Plurals',
+      page: 387,
+    },
+  ],
+  pronouns: [
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Personal, Relative & Reflexive Pronouns',
+      page: 38,
+    },
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 22: Pronouns & Substitution',
+      page: 240,
+    },
+  ],
+  'has-have-had': [
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 11: Be, Have and Do',
+      page: 111,
+    },
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Auxiliary Verbs & Perfect Tenses',
+      page: 82,
+    },
+  ],
+  'be-verbs': [
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 8 & 11: Verb Phrase & Linking Verbs',
+      page: 82,
+    },
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Verbs of Incomplete Predication',
+      page: 65,
+    },
+  ],
+  sva: [
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Agreement of the Verb with Subject (Proximity Rule)',
+      page: 108,
+    },
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 18: Agreement (Proximity & Group Nouns)',
+      page: 198,
+    },
+  ],
+  parallelism: [
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Conjunctions, Correlatives & Synthesis',
+      page: 135,
+    },
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 30: And, or, but, so & Correlatives',
+      page: 330,
+    },
+  ],
+  'confusing-words': [
+    {
+      bookId: 'pdf-oxford-3000',
+      bookTitle: 'The Oxford 3000 Wordlist',
+      chapterLabel: 'Core A1–B2 Word Reference',
+      page: 1,
+    },
+    {
+      bookId: 'pdf-oxford-guide-grammar',
+      bookTitle: 'Oxford Guide to English Grammar',
+      chapterLabel: 'Ch 36 & 39: Word-Building & Irregular Verbs',
+      page: 374,
+    },
+    {
+      bookId: 'pdf-wren-and-martin',
+      bookTitle: 'Wren & Martin',
+      chapterLabel: 'Words Often Confused & Vocabulary',
+      page: 195,
+    },
+  ],
+};

@@ -52,15 +52,15 @@ export function ErrorSpottingHub() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            Error Spotting Mastery (7 Core Patterns)
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
+            Error Spotting Mastery ({ERROR_SPOTTING_QUESTIONS.length} Qs · 7 Core Patterns)
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Select the erroneous segment (a), (b), (c), or (d) No error and review why the rule applies.
           </p>
         </div>
 
-        <div className="font-mono text-xs text-slate-600 dark:text-slate-300">
+        <div className="font-mono text-xs text-slate-600 dark:text-slate-300 tabular-nums">
           Session Score: {correctCount}/{solvedCount} answered ({filtered.length} shown)
         </div>
       </div>
@@ -73,7 +73,7 @@ export function ErrorSpottingHub() {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
                 selectedCategory === cat
                   ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-transparent'
                   : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-amber-500'

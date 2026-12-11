@@ -16,6 +16,7 @@ import {
   buildDailyEdition,
   getLocalDateKey,
 } from '../data/dailyUpdates';
+import { GRAMMAR_BOOK_REFERENCES } from '../data/pdfLibrary';
 import { NavSectionId } from '../types';
 
 interface LiveDailyBriefing {
@@ -40,11 +41,12 @@ interface LiveDailyBriefing {
 
 interface DailyUpdateHubProps {
   onNavigate: (section: NavSectionId) => void;
+  onOpenPdf?: (bookId: string, page?: number) => void;
 }
 
 const LIVE_DAILY_CACHE_KEY = 'sda_live_daily_briefing_v1';
 
-export function DailyUpdateHub({ onNavigate }: DailyUpdateHubProps) {
+export function DailyUpdateHub({ onNavigate, onOpenPdf }: DailyUpdateHubProps) {
   const [dateKey, setDateKey] = useState<string>(() => getLocalDateKey());
   const [liveBriefing, setLiveBriefing] = useState<LiveDailyBriefing | null>(() => {
     try {
@@ -396,8 +398,17 @@ export function DailyUpdateHub({ onNavigate }: DailyUpdateHubProps) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('pdf-library')}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
+                onClick={() => {
+                  const wrenRef = (GRAMMAR_BOOK_REFERENCES[edition.grammarTopic.id] || []).find(
+                    (r) => r.bookId === 'pdf-wren-and-martin'
+                  );
+                  if (onOpenPdf) {
+                    onOpenPdf('pdf-wren-and-martin', wrenRef?.page || 108);
+                  } else {
+                    onNavigate('pdf-library');
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-amber-500"
               >
                 Verify in Wren &amp; Martin PDF
               </button>

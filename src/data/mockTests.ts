@@ -3,6 +3,8 @@ import { ERROR_SPOTTING_QUESTIONS } from './errorSpotting';
 import { GRAMMAR_TOPICS, SENTENCE_TRANSFORMATION_LESSONS } from './grammar';
 import { IDIOMS_DB, IDIOM_PYQS } from './idioms';
 import { ONE_WORD_SUBSTITUTIONS } from './oneWord';
+import { OXFORD_3000_QUESTIONS } from './oxford3000Enrichment';
+import { OXFORD_GRAMMAR_QUESTIONS } from './oxfordGrammarQuestions';
 import { PYQ_ITEMS } from './pyqs';
 import { PYQ_REPEATED_VOCAB } from './vocabulary';
 import { DifficultyLevel, ExamName, SourceType } from '../types';
@@ -86,20 +88,37 @@ export function buildMockTestQuestions(exam: ExamName, variantSeed = 1): MockQue
   const questions: MockQuestionItem[] = [];
   const seed = (exam === 'CDS' ? 3 : exam === 'AFCAT' ? 7 : 11) + variantSeed;
 
-  // 1. Grammar (5 Qs)
+  // 1. Grammar (2 Core Topic Qs + 3 Oxford Guide Grammar Qs = 5 Qs)
   const allGrammarMcqs = GRAMMAR_TOPICS.flatMap((topic) =>
     topic.practiceQuestions.map((q) => ({
       ...q,
       topicTitle: topic.title,
     }))
   );
-  const pickedGrammar = deterministicShuffle(allGrammarMcqs, seed).slice(0, 5);
+  const pickedGrammar = deterministicShuffle(allGrammarMcqs, seed).slice(0, 2);
   pickedGrammar.forEach((q, idx) => {
     questions.push({
       id: `mk-${exam}-gram-${idx}-${q.id}`,
       section: 'grammar',
       sectionLabel: 'Grammar & Fillers',
       topic: q.topicTitle,
+      prompt: q.prompt,
+      options: q.options,
+      correctIndex: q.correctIndex,
+      explanation: q.explanation,
+      hindiNote: q.hindiNote,
+      difficulty: q.difficulty,
+      sourceType: q.sourceType,
+    });
+  });
+
+  const pickedOxfordGrammar = deterministicShuffle(OXFORD_GRAMMAR_QUESTIONS, seed + 4).slice(0, 3);
+  pickedOxfordGrammar.forEach((q, idx) => {
+    questions.push({
+      id: `mk-${exam}-oxgram-${idx}-${q.id}`,
+      section: 'grammar',
+      sectionLabel: `Oxford Grammar (${q.sectionRef})`,
+      topic: `Oxford Ch ${q.chapter}: ${q.chapterTitle} · p.${q.pdfPage}`,
       prompt: q.prompt,
       options: q.options,
       correctIndex: q.correctIndex,
@@ -128,9 +147,27 @@ export function buildMockTestQuestions(exam: ExamName, variantSeed = 1): MockQue
     });
   });
 
-  // 3. Vocabulary Synonyms/Antonyms (4 Qs)
+  // 3. Vocabulary & Oxford 3000™ Synonyms/Antonyms/Usage (4 Qs)
+  const oxfordVocabPool = deterministicShuffle(OXFORD_3000_QUESTIONS, seed + 2);
+  const pickedOx = oxfordVocabPool.slice(0, 2);
+  pickedOx.forEach((oq, idx) => {
+    questions.push({
+      id: `mk-${exam}-ox-${idx}-${oq.id}`,
+      section: 'vocab',
+      sectionLabel: `Oxford 3000™ (${oq.category})`,
+      topic: `Oxford 3000™ ${oq.cefrLevel} · p.${oq.pdfPage}`,
+      prompt: oq.prompt,
+      options: oq.options,
+      correctIndex: oq.correctIndex,
+      explanation: oq.explanation,
+      hindiNote: oq.hindiNote,
+      difficulty: oq.difficulty,
+      sourceType: oq.sourceType,
+    });
+  });
+
   const vocabPool = deterministicShuffle(PYQ_REPEATED_VOCAB, seed + 2);
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 2; i++) {
     const target = vocabPool[i];
     const distractors = vocabPool.slice(10 + i * 3, 13 + i * 3);
     const isAntonym = i % 2 === 1;
@@ -242,9 +279,10 @@ export function buildMockTestQuestions(exam: ExamName, variantSeed = 1): MockQue
     });
   }
 
-  // 6. Reading Comprehension (3 Qs from level-matched passage)
-  const matchedPassage =
-    READING_PASSAGES.find((p) => p.level === exam) || READING_PASSAGES[0];
+  // 6. Reading Comprehension (3 Qs from level-matched passage, rotating by variantSeed)
+  const levelPassages = READING_PASSAGES.filter((p) => p.level === exam);
+  const passagePool = levelPassages.length > 0 ? levelPassages : READING_PASSAGES;
+  const matchedPassage = passagePool[(variantSeed - 1) % passagePool.length];
   matchedPassage.questions.slice(0, 3).forEach((q, idx) => {
     questions.push({
       id: `mk-${exam}-rc-${idx}-${q.id}`,
@@ -283,8 +321,11 @@ export function buildMockTestQuestions(exam: ExamName, variantSeed = 1): MockQue
     });
   });
 
-  const examPyqAnchor =
-    PYQ_ITEMS.find((p) => p.exam === exam && p.subject === 'English') || PYQ_ITEMS[0];
+  const examPyqPool = deterministicShuffle(
+    PYQ_ITEMS.filter((p) => p.exam === exam && p.subject === 'English'),
+    seed + 7
+  );
+  const examPyqAnchor = examPyqPool[0] || PYQ_ITEMS[0];
   questions.push({
     id: `mk-${exam}-pyq-anchor-${examPyqAnchor.id}`,
     section: 'improvement',

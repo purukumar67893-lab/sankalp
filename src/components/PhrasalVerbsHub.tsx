@@ -46,8 +46,8 @@ export function PhrasalVerbsHub() {
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             Phrases &amp; Phrasal Verbs
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Essential defence exam phrasal verbs (Carry out, Phase out, Bring up, Call off, Look into, Put off, Come across, Break down) with Hindi meanings, synonyms &amp; quizzes.
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 tabular-nums">
+            {PHRASAL_VERBS.length} essential defence exam phrasal verbs (Carry out, Cut down on, Live up to, Call off, Look into, Put off, Come across, Break down) with Hindi meanings, synonyms &amp; quizzes.
           </p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function PhrasalVerbsHub() {
           <button
             type="button"
             onClick={() => setFilterMode('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 tabular-nums ${
               filterMode === 'all'
                 ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-transparent'
                 : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
@@ -80,18 +80,18 @@ export function PhrasalVerbsHub() {
           <button
             type="button"
             onClick={() => setFilterMode('core')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 tabular-nums ${
               filterMode === 'core'
                 ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-transparent'
                 : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
-            Must-Know 8 Core Verbs
+            Core Must-Know ({PHRASAL_VERBS.filter((v) => v.isCore).length})
           </button>
           <button
             type="button"
             onClick={() => setFilterMode('quiz')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 ${
               filterMode === 'quiz'
                 ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-transparent'
                 : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'

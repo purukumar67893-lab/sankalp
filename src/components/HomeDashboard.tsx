@@ -15,16 +15,23 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
-import { CURRENT_AFFAIRS_2026 } from '../data/currentAffairs';
+import { DAILY_EDITORIALS, READING_PASSAGES } from '../data/comprehension';
+import { CURRENT_AFFAIRS_2026, CURRENT_AFFAIRS_QUIZ } from '../data/currentAffairs';
 import { buildDailyEdition, getLocalDateKey } from '../data/dailyUpdates';
+import { ERROR_SPOTTING_QUESTIONS } from '../data/errorSpotting';
 import { IDIOMS_DB, IDIOMS_WITH_TRICKS } from '../data/idioms';
+import { ONE_WORD_SUBSTITUTIONS } from '../data/oneWord';
+import { OXFORD_3000_QUESTIONS } from '../data/oxford3000Enrichment';
+import { OXFORD_GRAMMAR_QUESTIONS } from '../data/oxfordGrammarQuestions';
 import { BUILTIN_PDF_LIBRARY } from '../data/pdfLibrary';
+import { PHRASAL_VERBS } from '../data/phrasalVerbs';
 import { PYQ_ITEMS, REPEATED_CONCEPTS_2024_2026 } from '../data/pyqs';
 import { VOCABULARY_DB } from '../data/vocabulary';
 import { NavSectionId } from '../types';
 
 interface HomeDashboardProps {
   onNavigate: (section: NavSectionId) => void;
+  onOpenPdf?: (bookId: string, page?: number) => void;
 }
 
 const EXAM_CARDS: {
@@ -61,7 +68,7 @@ const EXAM_CARDS: {
   },
 ];
 
-export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
+export function HomeDashboard({ onNavigate, onOpenPdf }: HomeDashboardProps) {
   const { profile, bookmarks, mistakes, mockAttempts, vocabProgress } = useStudy();
   const [dateKey, setDateKey] = useState<string>(() => getLocalDateKey());
 
@@ -291,12 +298,19 @@ export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
           </div>
           <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
             {BUILTIN_PDF_LIBRARY.map((pdf) => (
-              <div key={pdf.id} className="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-2">
+              <button
+                key={pdf.id}
+                type="button"
+                onClick={() => (onOpenPdf ? onOpenPdf(pdf.id, 1) : onNavigate('pdf-library'))}
+                className="w-full py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2 text-left hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+              >
                 <span className="font-medium text-slate-800 dark:text-slate-200 truncate">
                   {pdf.title}
                 </span>
-                <span className="font-mono text-[11px] text-slate-500 shrink-0">{pdf.fileSize}</span>
-              </div>
+                <span className="font-mono text-[11px] text-amber-700 dark:text-amber-400 shrink-0 tabular-nums">
+                  {pdf.fileSize} · Open →
+                </span>
+              </button>
             ))}
           </div>
         </div>
@@ -374,15 +388,15 @@ export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
             {[
               { id: 'daily-update' as NavSectionId, label: 'Daily Updates (Auto-Refreshed)', meta: 'Daily Words, Idioms, GK & 5-Q Quiz', icon: Calendar },
               { id: 'pdf-library' as NavSectionId, label: 'Reference PDFs (3 Books + Upload)', meta: 'Oxford 3000, Oxford Guide & Wren & Martin', icon: FileText },
-              { id: 'grammar' as NavSectionId, label: 'English Grammar (9 Topics x 20 Qs)', meta: '180 MCQs + Sentence Transform', icon: BookOpen },
-              { id: 'error-spotting' as NavSectionId, label: 'Error Spotting (7 Categories)', meta: 'Tense, Prep, Pronoun, Gerund, SVA', icon: CheckCircle2 },
-              { id: 'vocabulary' as NavSectionId, label: `Vocabulary Bank (${VOCABULARY_DB.length}+ Words)`, meta: 'Roots, Editorials & PYQ Repeated', icon: Shield },
-              { id: 'ows' as NavSectionId, label: 'One-Word Substitution', meta: '-cracy, -cide, -phobia & Military', icon: Target },
+              { id: 'grammar' as NavSectionId, label: 'English Grammar & Oxford Guide', meta: `180 Topic MCQs + 40 Chs + ${OXFORD_GRAMMAR_QUESTIONS.length} Oxford Qs`, icon: BookOpen },
+              { id: 'error-spotting' as NavSectionId, label: `Error Spotting (${ERROR_SPOTTING_QUESTIONS.length} Qs)`, meta: '7 Categories · Tense, Prep, Pronoun, Gerund, SVA', icon: CheckCircle2 },
+              { id: 'vocabulary' as NavSectionId, label: `Vocabulary & Oxford 3000™`, meta: `${VOCABULARY_DB.length}+ Roots · 3,000 Words · ${OXFORD_3000_QUESTIONS.length} Oxford Qs`, icon: Shield },
+              { id: 'ows' as NavSectionId, label: `One-Word Substitution (${ONE_WORD_SUBSTITUTIONS.length})`, meta: '-cracy, -cide, -phobia, Military + Quiz', icon: Target },
               { id: 'idioms' as NavSectionId, label: `Idioms & Proverbs (${IDIOMS_DB.length}+)`, meta: `${IDIOMS_WITH_TRICKS.length} Memory Tricks + PYQs`, icon: Award },
-              { id: 'phrasal-verbs' as NavSectionId, label: 'Phrasal Verbs Mastery', meta: 'Carry out, Phase out, Call off + Quiz', icon: Clock },
-              { id: 'comprehension' as NavSectionId, label: 'Reading Comprehension', meta: 'CDS, AFCAT & NDA Passages', icon: BookOpen },
-              { id: 'editorial' as NavSectionId, label: 'Daily Editorial Analysis', meta: 'The Hindu & Indian Express + AI', icon: Newspaper },
-              { id: 'current-affairs' as NavSectionId, label: 'Current Affairs 2026', meta: `${CURRENT_AFFAIRS_2026.length} Dossiers + Google Search Check`, icon: TrendingUp },
+              { id: 'phrasal-verbs' as NavSectionId, label: `Phrasal Verbs (${PHRASAL_VERBS.length})`, meta: 'Carry out, Put off, Look into + Quiz', icon: Clock },
+              { id: 'comprehension' as NavSectionId, label: `Reading Comprehension (${READING_PASSAGES.length})`, meta: 'CDS, AFCAT & NDA Passages + Logic', icon: BookOpen },
+              { id: 'editorial' as NavSectionId, label: `Daily Editorial Analysis (${DAILY_EDITORIALS.length})`, meta: 'The Hindu & Indian Express + AI', icon: Newspaper },
+              { id: 'current-affairs' as NavSectionId, label: 'Current Affairs 2026', meta: `${CURRENT_AFFAIRS_2026.length} Dossiers + ${CURRENT_AFFAIRS_QUIZ.length}-Q GK Quiz`, icon: TrendingUp },
               { id: 'analytics' as NavSectionId, label: 'Performance & Weak Topics', meta: 'Topic Accuracy & Mistake Log', icon: Layers },
             ].map((mod) => {
               const Icon = mod.icon;
